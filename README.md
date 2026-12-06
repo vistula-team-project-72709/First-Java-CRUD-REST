@@ -34,6 +34,7 @@ The Vaadin interface is at [http://localhost:8080](http://localhost:8080). The A
 | PUT | `/api/customers/{id}` | Replace both names and return the updated customer | `200 OK`, `400 Bad Request`, `404 Not Found` |
 | DELETE | `/api/customers/{id}` | Delete a customer and return an empty body | `204 No Content`, `404 Not Found` |
 | GET | `/api/customers?name=John` | Match a case-insensitive substring in the full name | `200 OK` |
+| GET | `/api/customers/statistics` | Return the current customer count and contributor student ID | `200 OK` |
 | GET | `/api/info` | Return the student ID, application name, and version | `200 OK` |
 
 Send POST and PUT bodies as JSON with `firstName` and `lastName`. Each field requires 1–255 characters after trimming. The server assigns the ID. An empty name filter lists all customers. Errors return JSON problem details.
@@ -46,6 +47,7 @@ Open [requests.http](doc/requests.http) in IntelliJ IDEA HTTP Client, or run the
 curl -i http://localhost:8080/api/customers
 curl -i http://localhost:8080/api/customers/1
 curl -i http://localhost:8080/api/info
+curl -i http://localhost:8080/api/customers/statistics
 
 curl -i -X POST http://localhost:8080/api/customers \
   -H 'Content-Type: application/json' \
@@ -68,12 +70,11 @@ Run `.\mvnw.cmd test` on Windows or `./mvnw test` on macOS and Linux to run the 
 - [Application info, GET, and POST](doc/01-read-and-create.png)
 - [PUT and case-insensitive filtering](doc/02-update-and-filter.png)
 - [DELETE and 400/404 responses](doc/03-delete-and-errors.png)
+- [Statistics before and after creating and deleting a customer](doc/04-statistics.png)
 
 ## Team pull requests
 
-| Contribution | Status |
+| Contribution | Merged pull request |
 |---|---|
-| Student 71608 adds `GET /api/customers/statistics` in this repository | Partner pull request pending |
-| Student 72709 adds the equivalent endpoint in the partner's repository | Partner REST repository URL pending |
-
-The statistics endpoint will calculate `totalCustomers` from the shared customer database and return the contributor's student ID.
+| Student 71608 added the statistics endpoint to this repository | [71608 → 72709](https://github.com/vistula-team-project-72709/First-Java-CRUD-REST/pull/1) |
+| Student 72709 added the statistics endpoint to the partner’s repository | [72709 → 71608](https://github.com/71608/First-Java-CRUD-REST/pull/1) |
